@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Quiz – Décrocher de la Vyvanse (Martin Dubois)</title>
+  <meta name="description" content="Quiz humoristique et lucide : es-tu prêt à décrocher de la Vyvanse ?" />
+  <style>
+    :root{
+      --bg:#0b0c0f;--card:#131620;--muted:#8b93a7;--text:#e9ecf1;--accent:#7dd3fc;--accent-2:#a78bfa;--danger:#f87171;--ok:#34d399;
+      --radius:18px;
+    }
+    @media (prefers-color-scheme: light){
+      :root{--bg:#f6f7fb;--card:#ffffff;--muted:#5b6478;--text:#0f1222;--accent:#0284c7;--accent-2:#6d28d9;--danger:#b91c1c;--ok:#047857;}
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0; font-family: system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial, "Noto Sans", "Apple Color Emoji", "Segoe UI Emoji";
+      background: radial-gradient(1200px 800px at 10% -10%, rgba(125,211,252,.15), transparent 60%),
+                  radial-gradient(900px 600px at 110% 10%, rgba(167,139,250,.12), transparent 60%),
+                  var(--bg);
+      color:var(--text); line-height:1.55; padding:24px;
+    }
+    .wrap{max-width:900px;margin:0 auto}
+    header{
+      display:flex; gap:16px; align-items:center; margin-bottom:18px; flex-wrap:wrap;
+    }
+    .badge{
+      background:linear-gradient(135deg,var(--accent),var(--accent-2));
+      color:white; padding:6px 10px; font-weight:700; border-radius:999px; font-size:12px; letter-spacing:.4px;
+    }
+    h1{margin:0;font-size:clamp(22px,3.4vw,34px);}
+    .card{
+      background:rgba(255,255,255,.04);
+      backdrop-filter: blur(6px);
+      border:1px solid rgba(255,255,255,.08);
+      border-radius:var(--radius);
+      box-shadow: 0 8px 30px rgba(0,0,0,.25);
+    }
+    .intro{padding:18px 18px 8px}
+    .meta{color:var(--muted);font-size:14px;margin-top:6px}
+    .q{
+      padding:18px; border-top:1px dashed rgba(255,255,255,.12);
+    }
+    .q h3{margin:0 0 8px;font-size:18px}
+    .options{display:grid; gap:10px; margin-top:8px}
+    .opt{
+      display:flex; gap:10px; align-items:flex-start; padding:12px; border:1px solid rgba(255,255,255,.08);
+      border-radius:12px; cursor:pointer; transition:transform .06s ease, border-color .2s ease;
+      background:rgba(255,255,255,.02);
+    }
+    .opt:hover{transform:translateY(-1px)}
+    input[type="radio"]{accent-color:var(--accent)}
+    .bar{
+      height:10px; background:rgba(255,255,255,.12); border-radius:999px; overflow:hidden; margin:14px 18px 0;
+    }
+    .bar>span{
+      display:block; height:100%; width:0%; background:linear-gradient(90deg,var(--accent),var(--accent-2));
+      transition:width .35s ease;
+    }
+    .actions{
+      display:flex; gap:10px; padding:16px; justify-content:flex-end; flex-wrap:wrap; border-top:1px dashed rgba(255,255,255,.12)
+    }
+    button{
+      border:none; padding:12px 16px; border-radius:12px; font-weight:700; cursor:pointer;
+      background:linear-gradient(135deg,var(--accent),var(--accent-2)); color:white;
+      box-shadow: 0 6px 18px rgba(0,0,0,.25);
+    }
+    button.secondary{
+      background:transparent; color:var(--text); border:1px solid rgba(255,255,255,.16)
+    }
+    .result{
+      margin-top:16px; padding:18px; border-top:1px dashed rgba(255,255,255,.12);
+      display:none;
+    }
+    .pill{
+      display:inline-block; padding:6px 12px; border-radius:999px; font-size:12px; font-weight:800; letter-spacing:.4px;
+    }
+    .pill.ok{background: rgba(16,185,129,.15); color: var(--ok); border:1px solid var(--ok)}
+    .pill.warn{background: rgba(234,179,8,.15); color:#eab308; border:1px solid #eab308}
+    .pill.bad{background: rgba(248,113,113,.15); color: var(--danger); border:1px solid var(--danger)}
+    footer{color:var(--muted); font-size:12px; text-align:center; margin-top:18px}
+    .sr-only{position:absolute!important;height:1px;width:1px;overflow:hidden;clip:rect(1px,1px,1px,1px);white-space:nowrap;}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <span class="badge" aria-hidden="true">HUMOUR LUCIDE</span>
+      <h1>Quiz – Décrocher de la Vyvanse (Martin Dubois)</h1>
+    </header>
+
+    <section class="card">
+      <div class="intro">
+        <p>
+          10 questions, 3 choix. Réponds honnêtement—<em>c’est pour toi</em>. Le ton est léger, le message est sérieux.
+          Score élevé = plus prêt à décrocher. 
+        </p>
+        <p class="meta">Conseil sobre : ceci n’est pas un avis médical. Si tu prends de la Vyvanse prescrite, discute d’un sevrage <strong>avec un pro</strong>.</p>
+      </div>
+
+      <div class="bar" aria-hidden="true"><span id="progress"></span></div>
+
+      <form id="quiz" novalidate>
+        <!-- Les questions seront injectées ici -->
+      </form>
+
+      <div class="actions">
+        <button type="button" class="secondary" id="resetBtn">Réinitialiser</button>
+        <button type="button" id="submitBtn" aria-label="Voir mon résultat">Voir mon résultat</button>
+      </div>
+
+      <div id="result" class="result" role="region" aria-live="polite"></div>
+    </section>
+
+    <footer>
+      <p>Fait pour GitHub Pages • Aucun suivi, aucune collecte. Raccrocher, c’est un sport d’endurance—un pas à la fois.</p>
+    </footer>
+  </div>
+
+  <script>
+    // --- Données du quiz ---
+    // Chaque option vaut 0, 1 ou 2 points. 2 = plus aligné avec l'arrêt.
+    const QUESTIONS = [
+      {
+        q: "Quand tu dis que tu vas arrêter «demain», ça veut dire :",
+        options: [
+          {t:"Après le week-end.", pts:0},
+          {t:"Quand le tube sera vide.", pts:1},
+          {t:"Je fixe une date précise et je la respecte.", pts:2}
+        ]
+      },
+      {
+        q: "Ton cerveau sans Vyvanse ressemble à :",
+        options: [
+          {t:"Un chat qui court après un laser.", pts:0},
+          {t:"Un ordi Windows 98 qui redémarre.", pts:1},
+          {t:"Une applique murale : pas flashy, mais ça éclaire.", pts:2}
+        ]
+      },
+      {
+        q: "Ta justification typique d’une prise récréative :",
+        options: [
+          {t:"«C’est pas pire que le café… version nucléaire.»", pts:0},
+          {t:"«Juste pour finir ce projet.»", pts:1},
+          {t:"«Ça me crée plus de problèmes que de solutions.»", pts:2}
+        ]
+      },
+      {
+        q: "Ton entourage te reconnaît sur Vyvanse grâce à :",
+        options: [
+          {t:"Tes yeux façon DEL.", pts:0},
+          {t:"37 projets démarrés en 3 heures.", pts:1},
+          {t:"Ils préfèrent quand tu dors la nuit.", pts:2}
+        ]
+      },
+      {
+        q: "Ton plan de sevrage, honnêtement :",
+        options: [
+          {t:"«Un plan ? quel plan ?»", pts:0},
+          {t:"«Une dose de moins quand ça me tente.»", pts:1},
+          {t:"«Je diminue graduellement avec un calendrier.»", pts:2}
+        ]
+      },
+      {
+        q: "Ce qui te motive le plus à arrêter :",
+        options: [
+          {t:"Arrêter de parler aux murs à 2h du matin.", pts:0},
+        {t:"Retrouver l’appétit et le sommeil.", pts:1},
+          {t:"Mieux gérer énergie & focus naturellement.", pts:2}
+        ]
+      },
+      {
+        q: "Ta version «sobre» de la Vyvanse :",
+        options: [
+          {t:"Caféine + volonté (et beaucoup d’auto-conviction).", pts:0},
+          {t:"To-do list… que j’oublie d’ouvrir.", pts:1},
+          {t:"Sport + eau + sommeil + routines réalistes.", pts:2}
+        ]
+      },
+      {
+        q: "Si la Vyvanse avait une voix, elle dirait :",
+        options: [
+          {t:"«Tu peux pas vivre sans moi.»", pts:0},
+          {t:"«Juste une dernière fois.»", pts:1},
+          {t:"«Tu vas très bien sans moi, champion.»", pts:2}
+        ]
+      },
+      {
+        q: "Quand l’envie monte, tu :",
+        options: [
+          {t:"Scroll et j’essaie d’oublier.", pts:0},
+          {t:"Texte un ami pour me changer les idées.", pts:1},
+          {t:"Applique un plan : marche, douche froide, respiration.", pts:2}
+        ]
+      },
+      {
+        q: "Le vrai signe que tu es prêt :",
+        options: [
+          {t:"Tu renouvelles «au cas où».", pts:0},
+          {t:"Tu en parles à un proche pour te tenir responsable.", pts:1},
+          {t:"Tu as déjà éliminé l’accès & mis un plan sur papier.", pts:2}
+        ]
+      }
+    ];
+
+    // --- Construction du formulaire ---
+    const form = document.getElementById("quiz");
+    const progressEl = document.getElementById("progress");
+    const resultEl = document.getElementById("result");
+
+    function renderQuiz(){
+      form.innerHTML = "";
+      QUESTIONS.forEach((item, idx) => {
+        const qId = `q${idx+1}`;
+        const block = document.createElement("fieldset");
+        block.className = "q";
+        block.innerHTML = `
+          <legend class="sr-only">Question ${idx+1}</legend>
+          <h3>${idx+1}. ${item.q}</h3>
+          <div class="options">
+            ${item.options.map((o, j) => {
+              const id = `${qId}_opt${j}`;
+              return `
+                <label class="opt" for="${id}">
+                  <input id="${id}" type="radio" name="${qId}" value="${o.pts}" />
+                  <span>${o.t}</span>
+                </label>
+              `;
+            }).join("")}
+          </div>
+        `;
+        form.appendChild(block);
+      });
+      updateProgress();
+      resultEl.style.display = "none";
+      resultEl.innerHTML = "";
+    }
+
+    function getAnswers(){
+      const data = new FormData(form);
+      return QUESTIONS.map((_, i) => {
+        const v = data.get(`q${i+1}`);
+        return v !== null ? Number(v) : null;
+      });
+    }
+
+    function updateProgress(){
+      const ans = getAnswers();
+      const done = ans.filter(v => v !== null).length;
+      const pct = Math.round((done / QUESTIONS.length) * 100);
+      progressEl.style.width = pct + "%";
+      progressEl.setAttribute("aria-valuenow", String(pct));
+    }
+
+    form.addEventListener("change", updateProgress);
+
+    // --- Calcul des résultats ---
+    function computeScore(answers){
+      if(answers.some(v => v === null)) return null;
+      const total = answers.reduce((a,b) => a + (b ?? 0), 0); // max 20
+      let label = "", note = "", pillClass="";
+
+      if(total <= 8){
+        label = "Encore accro aux béquilles";
+        note  = "Le cerveau aime le turbo. Toi, tu veux du contrôle. Va falloir un plan simple et du soutien.";
+        pillClass = "bad";
+      } else if (total <= 15){
+        label = "En transition";
+        note  = "Tu vois le jeu, tu ajustes. Un peu plus de structure et tu vas le passer en douceur.";
+        pillClass = "warn";
+      } else {
+        label = "Prêt à décrocher";
+        note  = "Ton cap est clair. Garde des routines d’énergie naturelle et un allié qui te challenge.";
+        pillClass = "ok";
+      }
+      return { total, label, note, pillClass };
+    }
+
+    // --- Actions ---
+    document.getElementById("submitBtn").addEventListener("click", () => {
+      const answers = getAnswers();
+      const missing = answers.reduce((acc, v, i) => (v===null ? acc.concat(i+1) : acc), []);
+      if(missing.length){
+        window.scrollTo({ top: form.querySelector(`fieldset:nth-child(${missing[0]})`).offsetTop - 20, behavior: "smooth" });
+        alert("Réponds à toutes les questions (il en manque : " + missing.join(", ") + ").");
+        return;
+      }
+      const res = computeScore(answers);
+      const max = QUESTIONS.length * 2;
+      resultEl.style.display = "block";
+      resultEl.innerHTML = `
+        <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+          <span class="pill ${res.pillClass}">${res.label}</span>
+          <strong>Score : ${res.total} / ${max}</strong>
+        </div>
+        <p style="margin-top:8px">${res.note}</p>
+        <details>
+          <summary>Mini kit d’action (optionnel)</summary>
+          <ul>
+            <li>Fixe une <strong>date</strong> (et un témoin humain).</li>
+            <li>Plan 2 semaines : <strong>routines d’énergie</strong> (sommeil, sport court, eau, protéines).</li>
+            <li>Remplace l’accès facile par de la <strong>friction</strong> (supprime, éloigne, verrouille).</li>
+            <li>Quand l’envie monte : <strong>3 minutes</strong> de marche + respiration 4-6 + eau froide.</li>
+          </ul>
+        </details>
+        <div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap">
+          <button type="button" class="secondary" id="printBtn">Imprimer / PDF</button>
+          <button type="button" id="retakeBtn">Refaire le quiz</button>
+        </div>
+      `;
+      // boutons post-résultat
+      document.getElementById("retakeBtn").addEventListener("click", resetQuiz);
+      document.getElementById("printBtn").addEventListener("click", () => window.print());
+      resultEl.scrollIntoView({behavior:"smooth", block:"center"});
+    });
+
+    function resetQuiz(){
+      renderQuiz();
+      updateProgress();
+    }
+    document.getElementById("resetBtn").addEventListener("click", resetQuiz);
+
+    // Init
+    renderQuiz();
+  </script>
+</body>
+</html>
